@@ -54,7 +54,13 @@ class Interpreter:
             self.memory[inst["B"]] = self.register
 
         elif a == DIV:
-            pass
+            if self.register is None:
+                raise RuntimeError("DIV called with empty accumulator")
+            divisor = self.memory.get(inst["B"], 0)
+            if divisor == 0:
+                raise ZeroDivisionError(
+                    f"Division by zero (address {inst['B']})")
+            self.register //= divisor
 
     def run(self):
         pc = 0

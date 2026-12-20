@@ -1,0 +1,1 @@
+py src/main.py input/prog2.asm output/prog2.bin -t

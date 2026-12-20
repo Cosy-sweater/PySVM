@@ -60,16 +60,18 @@ def _pack(program, output_file, test):
             if B < 0 or B.bit_length() > max_bits:
                 return f"Instruction operand too big at instruction {ind + 1}"
 
-            packed = (B << 4) | A
+            mv = 4
+            packed = (B << mv) | A
         else:
             packed = A
 
-        prog_bytes = bytes((packed >> (i * 8)) & 0xFF for i in range(size))
+        bits, byte = 8, 0xFF
+        prog_bytes = bytes((packed >> (i * bits)) & byte for i in range(size))
         res.append(prog_bytes)
 
         if test:
             print([prog_bytes[i:i + 1].hex() for i in
-                   range(0, len(prog_bytes), 1)])
+                   range(0, len(prog_bytes))])
 
     with open(output_file, "wb") as f:
         for i in res:
